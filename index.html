@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#fff8f6">
   <meta name="description" content="Una pequeña colección de nuestra historia. Nicolás & Morchis.">
-  <title>Nuestro amor en recuerdos — Nicolás & Morchis</title>
+  <title>Nuestro amor en recuerdos — Nicolás & Milene</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -130,11 +130,11 @@
         <h1 class="cover__title reveal">Nuestra pequeña<br><em>historia de amor.</em></h1>
         <div class="cover-art">
           <div class="cover-art__frame">
-            <img src="assets/Nicolás y Morchis.png" alt="Ilustración Chibi de Nicolás y Morchis"
+            <img src="assets/Nicolás y Morchis.png" alt="Ilustración Chibi de Nicolás y Milene"
               class="cover-art__image">
           </div>
         </div>
-        <p class="cover__names reveal">Nicolás <span>♡</span> Morchis</p>
+        <p class="cover__names reveal">Nicolás <span>♡</span> Milene</p>
         <button class="primary-button reveal" id="startButton" type="button">Abrir mi regalo <span>♡</span></button>
         <p class="scroll-hint">Desliza para descubrir nuestra historia ↓</p>
       </div>
@@ -158,7 +158,7 @@
         </div>
         <blockquote class="quote-card reveal">
           <span class="quote-card__label">A MITAD DE LA PELÍCULA...</span>
-          <p><strong>Morchis:</strong> «¿Qué somos?»</p>
+          <p><strong>Milene:</strong> «¿Qué somos?»</p>
           <p><strong>Nicolás:</strong> «Por ahora amigos, a no ser que...»</p>
           <small>Y entonces llegó la carta. 💗</small>
         </blockquote>
@@ -401,15 +401,21 @@
         </div>
         <div class="ending reveal"><span class="ending__heart">♡</span>
           <h2>Nuestra historia<br><em>aún no termina.</em></h2>
-          <small>Nicolás & Morchis · 30.08.2025</small>
+          <small>Nicolás & Milene · 30.08.2025</small>
         </div>
       </div>
     </section>
   </main>
 
-  <button class="music-button" id="musicButton" type="button" aria-label="Activar música" aria-pressed="false">♫
-    <span>Música</span></button>
-  <audio id="backgroundMusic" loop preload="none"></audio>
+  <button class="music-button" id="musicButton" type="button" aria-label="Activar música" aria-pressed="false">
+
+    ♫ <span>Música</span>
+
+  </button>
+
+  <audio id="backgroundMusic" loop preload="auto" autoplay>
+    <source src="assets/En el aire.mp4" type="audio/mpeg">
+  </audio>
 
   <script>
     (() => {
@@ -440,6 +446,82 @@
       observer.observe(player);
 
       ajustarSpotify();
+
+    })();
+  </script>
+
+  <script>
+    (() => {
+
+      const music = document.getElementById('backgroundMusic');
+      const button = document.getElementById('musicButton');
+
+      if (!music || !button) return;
+
+      // Volumen inicial al 25%
+      music.volume = 0.25;
+
+      let inicioAutomatico = true;
+
+      function actualizarBoton() {
+
+        const reproduciendo = !music.paused;
+
+        button.innerHTML = reproduciendo
+          ? '♫ <span>Pausar música</span>'
+          : '♪ <span>Activar música</span>';
+
+        button.setAttribute('aria-pressed', reproduciendo);
+        button.setAttribute(
+          'aria-label',
+          reproduciendo ? 'Pausar música' : 'Activar música'
+        );
+
+        button.classList.toggle('playing', reproduciendo);
+
+      }
+
+      // Intentar reproducción automática
+      async function iniciarMusica() {
+
+        try {
+          await music.play();
+          inicioAutomatico = false;
+        } catch (error) {
+          console.log('Esperando interacción del usuario');
+        }
+
+      }
+
+      // Reproducir al primer toque si el navegador bloqueó autoplay
+      document.addEventListener('click', (event) => {
+
+        if (button.contains(event.target)) return;
+
+        if (inicioAutomatico) {
+          iniciarMusica();
+        }
+
+      });
+
+      // Activar o pausar manualmente
+      button.addEventListener('click', () => {
+
+        inicioAutomatico = false;
+
+        if (music.paused) {
+          music.play().catch(console.warn);
+        } else {
+          music.pause();
+        }
+
+      });
+
+      music.addEventListener('play', actualizarBoton);
+      music.addEventListener('pause', actualizarBoton);
+
+      actualizarBoton();
+      iniciarMusica();
 
     })();
   </script>

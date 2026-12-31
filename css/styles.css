@@ -517,22 +517,81 @@ h2 em {
   background: var(--rose-dark);
 }
 
+/* BOTÓN DE MÚSICA */
+
 .music-button {
   position: fixed;
   right: 15px;
   bottom: 15px;
   z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
   border: 1px solid #edd7de;
   border-radius: 999px;
   background: rgba(255, 253, 251, .92);
   color: var(--rose-dark);
-  padding: 10px 14px;
+  padding: 12px 16px;
   box-shadow: var(--shadow);
   cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background .3s, color .3s, transform .3s;
 }
 
 .music-button span {
   font-size: .72rem;
+  font-weight: 500;
+}
+
+.music-button:hover {
+  transform: translateY(-3px);
+}
+
+.music-button:active {
+  transform: scale(.95);
+}
+
+/* MÚSICA REPRODUCIÉNDOSE */
+
+.music-button.playing {
+  background: var(--rose-dark);
+  color: white;
+  border-color: var(--rose-dark);
+  animation: music-pulse 2.5s infinite;
+}
+
+/* ANIMACIÓN DE LATIDO SUAVE */
+
+@keyframes music-pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(182, 111, 134, .35);
+  }
+
+  50% {
+    box-shadow: 0 0 0 10px rgba(182, 111, 134, 0);
+  }
+}
+
+/* CELULARES */
+
+@media (max-width: 480px) {
+  .music-button {
+    right: 12px;
+    bottom: calc(15px + env(safe-area-inset-bottom, 0px));
+    padding: 10px 14px;
+  }
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+  .music-button {
+    animation: none;
+    transition: none;
+  }
 }
 
 /* NUESTROS BEBÉS */
@@ -767,21 +826,6 @@ h2 em {
     font-size: .85rem;
     line-height: 1.7;
     margin-bottom: 16px;
-  }
-
-  /* DIAGNÓSTICO TEMPORAL */
-
-  .song-card {
-    outline: 2px solid red;
-  }
-
-  .song-card__player {
-    outline: 2px solid blue;
-    background: #ffdddd;
-  }
-
-  .song-card__player iframe {
-    outline: 2px solid green;
   }
 
 }
