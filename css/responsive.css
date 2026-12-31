@@ -1,0 +1,10 @@
+@media (min-width: 700px) {
+  .section { padding: 100px 32px; }
+  .cover { padding: 30px 42px 55px; }
+  .cover__top { font-size: .75rem; }
+  .section-inner { padding: 0 28px; }
+  .polaroid { margin-top: 38px; margin-bottom: 38px; }
+}
+@media (min-width: 1000px) {
+  .section-inner { width: min(100%, 650px); }
+}

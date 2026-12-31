@@ -1,0 +1,9 @@
+/* Animaciones de entrada: se activan con IntersectionObserver */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .75s ease, transform .75s cubic-bezier(.2,.7,.2,1); }
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+.polaroid.reveal.is-visible { animation: polaroid-arrive .8s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes polaroid-arrive { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}

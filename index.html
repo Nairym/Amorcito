@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff8f6">
+  <meta name="description" content="Una pequeña colección de nuestra historia. Nicolás & Morchis.">
+  <title>Nuestro amor en recuerdos — Nicolás & Morchis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/scroll.js" defer></script>
+  <script src="js/music.js" defer></script>
+
+  <style>
+    /* Our Little Babies — capítulo añadido */
+    .pets-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.1rem;
+      margin: 2rem 0 1.25rem;
+      align-items: start;
+    }
+
+    .pet-card {
+      min-width: 0;
+      padding: .65rem .65rem 1rem;
+      background: #fffdfc;
+      border: 1px solid rgba(184, 129, 141, .18);
+      border-radius: 5px;
+      box-shadow: 0 12px 28px rgba(74, 59, 63, .08);
+      transform: rotate(-2deg);
+    }
+
+    .pet-card:nth-child(2) {
+      transform: rotate(2deg);
+    }
+
+    .pet-photo {
+      min-height: 185px;
+      aspect-ratio: 4 / 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .55rem;
+      border-radius: 3px;
+      color: #9d7180;
+      background: linear-gradient(145deg, #f8e3e7, #fdf2ef);
+      text-align: center;
+      padding: .75rem;
+    }
+
+    .pet-photo span {
+      font-size: 2.4rem;
+    }
+
+    .pet-photo small {
+      max-width: 12ch;
+      font-size: .72rem;
+      line-height: 1.4;
+    }
+
+    .pet-card__caption {
+      padding: .85rem .2rem 0;
+      text-align: center;
+    }
+
+    .pet-card__caption h3 {
+      margin: 0 0 .25rem;
+      color: #4a3b3f;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+    }
+
+    .pet-card__caption p {
+      margin: 0;
+      color: #9d7180;
+      font-size: .78rem;
+    }
+
+    .pets-note {
+      max-width: 34rem;
+      margin: 1.5rem auto 0;
+      color: #725d63;
+      text-align: center;
+      line-height: 1.75;
+    }
+
+    @media (max-width: 380px) {
+      .pets-grid {
+        gap: .7rem;
+      }
+
+      .pet-card {
+        padding: .45rem .45rem .8rem;
+      }
+
+      .pet-photo {
+        min-height: 150px;
+      }
+
+      .pet-card__caption h3 {
+        font-size: 1.2rem;
+      }
+
+      .pet-card__caption p {
+        font-size: .7rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="reading-progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <main>
+    <section class="cover section" id="inicio">
+      <div class="cover__top"><span>NUESTRO AMOR EN RECUERDOS</span><span>2026 · ♡</span></div>
+      <div class="cover__content">
+        <p class="eyebrow reveal">Una pequeña colección de nosotros</p>
+        <h1 class="cover__title reveal">Nuestra pequeña<br><em>historia de amor.</em></h1>
+        <div class="cover-art">
+          <div class="cover-art__frame">
+            <img src="assets/Nicolás y Morchis.png" alt="Ilustración Chibi de Nicolás y Morchis"
+              class="cover-art__image">
+          </div>
+        </div>
+        <p class="cover__names reveal">Nicolás <span>♡</span> Morchis</p>
+        <button class="primary-button reveal" id="startButton" type="button">Abrir mi regalo <span>♡</span></button>
+        <p class="scroll-hint">Desliza para descubrir nuestra historia ↓</p>
+      </div>
+      <span class="decor decor--one">♡</span><span class="decor decor--two">✳</span>
+    </section>
+
+    <section class="story-section section" id="comienzo">
+      <div class="section-inner">
+        <p class="eyebrow">CAPÍTULO 02 · DONDE COMENZÓ TODO</p>
+        <h2>Todo comenzó<br><em>con un «wekito».</em></h2>
+        <p class="lead">Una pequeña palabra en un chat de Discord que terminó dando inicio a tantas conversaciones.</p>
+        <div class="polaroid polaroid--tilt-left reveal">
+          <div class="polaroid__image">
+            <img src="assets/Nuestra primera vez.png" alt="Nuestro primer saludo en Discord" class="story-illustration">
+          </div>
+          <p>Nuestro primer saludo</p><small>Un mensaje inesperado ♡</small>
+        </div>
+        <div class="story-copy reveal">
+          <p>Nos fuimos acercando poco a poco. Y llegó aquella noche en la que decidimos ver Harry Potter juntos.</p>
+          <p>Llevaba varios días preparando una carta. Estaba nervioso y esperaba encontrar el momento adecuado.</p>
+        </div>
+        <blockquote class="quote-card reveal">
+          <span class="quote-card__label">A MITAD DE LA PELÍCULA...</span>
+          <p><strong>Morchis:</strong> «¿Qué somos?»</p>
+          <p><strong>Nicolás:</strong> «Por ahora amigos, a no ser que...»</p>
+          <small>Y entonces llegó la carta. 💗</small>
+        </blockquote>
+        <div class="date-card reveal"><span>EL DÍA QUE COMENZÓ NUESTRO NOSOTROS</span><strong>30 · 08 ·
+            2025</strong><small>Leíste mi carta y me dijiste que sí. ♡</small></div>
+      </div>
+    </section>
+
+    <section class="story-section story-section--rose section" id="nuestro-mundo">
+      <div class="section-inner">
+        <p class="eyebrow">CAPÍTULO 03 · NUESTRO PEQUEÑO MUNDO</p>
+        <h2>Diferentes juegos,<br><em>un pequeño mundo.</em></h2>
+        <p class="lead">Quizás no siempre encontramos un juego en común, pero cada partida juntos forma parte de nuestra
+          historia.</p>
+        <div class="game-list reveal">
+          <article class="game-card"><span class="game-icon">🎮</span>
+            <div><strong>Roblox</strong><small>Nuestro juego más recurrente</small></div>
+          </article>
+          <article class="game-card"><span class="game-icon">🎯</span>
+            <div><strong>Counter-Strike</strong><small>Algunas partidas juntos</small></div>
+          </article>
+          <article class="game-card"><span class="game-icon">🧩</span>
+            <div><strong>Split Fiction</strong><small>Una aventura cooperativa</small></div>
+          </article>
+        </div>
+        <div class="polaroid polaroid--tilt-right reveal">
+          <div class="polaroid__image">
+            <img src="assets/Cita.png" alt="Nicolás y Morchis jugando juntos" class="story-illustration">
+          </div>
+          <p>Nuestros momentos juntos</p><small>Jugar y conversar ♡</small>
+        </div>
+        <div class="nickname-card reveal">
+          <span class="eyebrow">NUESTROS APODOS</span>
+          <div class="nickname-list"><span>Amor</span><span>Amorcito</span><span>Mile</span><span>Nico</span></div>
+          <p>Partidas tranquilas, conversaciones y pequeños momentos.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="story-section story-section--rose section" id="nuestros-bebes">
+      <div class="section-inner">
+        <p class="eyebrow">CAPÍTULO 04 · NUESTRAS CRIATURAS</p>
+        <h2>Nuestros bebés,<br><em>parte de nuestro mundo.</em></h2>
+        <p class="lead">Porque nuestro pequeño mundo también tiene cuatro patitas, miradas tiernas y mucho amor.</p>
+
+        <div class="pets-grid reveal">
+          <article class="pet-card">
+            <div class="pet-photo pet-photo--koda">
+              <img src="assets/koda.jpeg" alt="Koda">
+            </div>
+            <div class="pet-card__caption">
+              <h3>Koda</h3>
+              <p>Nuestro pequeño bebé ♡</p>
+            </div>
+          </article>
+
+          <article class="pet-card">
+            <div class="pet-photo pet-photo--eva">
+              <img src="assets/eva.jpeg" alt="Eva">
+            </div>
+            <div class="pet-card__caption">
+              <h3>Eva</h3>
+              <p>Nuestra bebé hermosa ♡</p>
+            </div>
+          </article>
+        </div>
+
+        <p class="pets-note reveal">
+          Nuestras criaturas. 🐾<br><br>
+          Los queremos un montón a ambos. Aunque a veces se porten como el poto,
+          son un gran soporte en nuestras vidas. Nos acompañan, nos entregan cariño
+          y, sobre todo, nos sacan esas risas que hacen que todo sea un poquito mejor.
+          <br><br>
+          Los queremos muchísimo, nuestros pequeños traviesos. 💗
+        </p>
+      </div>
+    </section>
+
+    <section class="story-section section" id="lo-que-amo">
+      <div class="section-inner">
+
+        <p class="eyebrow">CAPÍTULO 05 · LO QUE AMO DE TI</p>
+
+        <h2>Lo que te hace<br><em>tan especial.</em></h2>
+
+        <div class="polaroid polaroid--portrait reveal">
+          <div class="polaroid__image">
+            <img src="assets/amor.jpeg" alt="Mi hermosa Morchis">
+          </div>
+          <p>Mi niña hermosa</p>
+          <small>Morchis ♡</small>
+        </div>
+
+        <div class="love-note reveal">
+          <span>01 · TU PERSONALIDAD</span>
+          <p>
+            Me encanta que no te quedes callada ante las injusticias
+            y que defiendas aquello en lo que crees. Adoro tu
+            sentido del humor y esa combinación tan tuya de ser
+            graciosa, tierna y linda.
+          </p>
+        </div>
+
+        <div class="love-note reveal">
+          <span>02 · TU BELLEZA</span>
+          <p>
+            Me encanta tu carita, realmente me fascinas. Siempre te he encontrado
+            tan hermosa que me cuesta un montón explicar lo mucho que me encantas.
+            Realmente me tienes loquito por ti, loco, loco loquito, por ti, por ti,
+            por ti. 🥹💗
+          </p>
+        </div>
+
+        <div class="love-note reveal">
+          <span>03 · LO QUE ME HACES SENTIR</span>
+          <p>
+            Me haces sentir muy feliz y encuentro esa paz
+            en mi corazoncito que tanto me gusta.
+          </p>
+        </div>
+
+        <!-- RECUERDO -->
+
+        <div class="memory-quote reveal">
+
+          <span>04 · UN RECUERDO QUE GUARDO</span>
+
+          <p>
+            Cuando me dedicaste esa canción y me dejaste ese mensaje tan lindo,
+            diciéndome que yo te transmitía paz y tranquilidad. No tienes idea
+            de lo bonito que fue para mí ni de lo bien que me hizo sentir.
+            Agradezco de todo corazón que hayas compartido conmigo algo tan
+            personal y especial. Te amo, mi niña hermosa.
+          </p>
+
+          <small>
+            Es uno de esos momentos que siempre voy a guardar
+            con muchísimo cariño. ♡
+          </small>
+
+        </div>
+
+        <!-- CANCIÓN -->
+
+        <div class="song-card">
+
+          <div class="song-card__content">
+
+            <span class="song-card__eyebrow">
+              ♡ UNA CANCIÓN PARA NOSOTROS ♡
+            </span>
+
+            <h3>Una canción que siempre recordaré</h3>
+
+            <p>
+              Cada vez que la escuche, voy a recordar ese momento tan bonito
+              y lo especial que me hiciste sentir. Gracias por dedicármela,
+              mi niña hermosa. 💗
+            </p>
+
+          </div>
+
+          <div class="song-card__player">
+            <iframe style="display: block; width: 100%; height: 152px; border-radius: 12px; border: 0;"
+              src="https://open.spotify.com/embed/track/3qQwC2MjHDO8Otjrgb4sah" title="Canción dedicada por Morchis"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen>
+            </iframe>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <section class="story-section story-section--rose section" id="nuestro-futuro">
+      <div class="section-inner">
+        <p class="eyebrow">CAPÍTULO 06 · NUESTRA HISTORIA CONTINÚA</p>
+        <h2>Muchos lugares<br><em>por descubrir.</em></h2>
+        <div class="polaroid polaroid--tilt-left reveal">
+          <div class="polaroid__image">
+            <img src="assets/El futuro.png" alt="Nuestros sueños y viajes juntos" class="story-illustration">
+          </div>
+          <p>Nuestra próxima aventura</p><small>Un mundo por conocer ♡</small>
+        </div>
+        <div class="future-card reveal"><span>NUESTRO PRIMER ENCUENTRO</span>
+          <h3>El abrazo que nos debemos.</h3>
+          <p>Nuestro primer abrazo, nuestra primera salida, nuestro primer paseo y un día entero juntos sin despedirnos
+            a través de una pantalla.</p>
+        </div>
+        <div class="future-card reveal"><span>NUESTRO SUEÑO</span>
+          <h3>Viajar y conocer mundo.</h3>
+          <p>Descubrir nuevos lugares, conocer culturas y crear recuerdos en cada rincón del mundo.</p>
+        </div>
+        <div class="future-card reveal"><span>NUESTRO FUTURO</span>
+          <h3>Seguir creciendo juntos.</h3>
+          <p>Que nos sigamos amando y apoyando como la pareja que somos.</p>
+        </div>
+        <div class="letter reveal">
+          <div class="letter__top">
+            <span>UNA CARTA PARA TI</span>
+            <span>♡</span>
+          </div>
+
+          <h3>Para mi cosita hermosa...</h3>
+
+          <p>
+            Quiero que sepas lo especial que eres para mí y lo mucho que significas
+            en mi vida. Me hace muy feliz tenerte conmigo y poder compartir tantos
+            pequeños momentos, incluso cuando la distancia no nos permite estar
+            tan cerca como nos gustaría.
+          </p>
+
+          <p>
+            Quiero que el año nuevo que se aproxima sea uno de los mejores que hayas
+            tenido, mi niña. Deseo de corazón que puedas cumplir tus metas, alcanzar
+            todo aquello que te propongas y que nunca te falten motivos para sonreír.
+            Por mi parte, haré todo lo que esté a mi alcance para aportar un poquito
+            de felicidad a tus días y acompañarte en todo lo que venga.
+          </p>
+
+          <p>
+            Sé que en ocasiones me cuesta demostrar todo lo que te amo y las enormes
+            ganas que tengo de tenerte a mi lado, abrazarte y compartir contigo esos
+            momentos que tanto hemos imaginado. Pero quiero que nunca dudes de lo
+            mucho que significas para mí y de lo feliz que me hace tenerte en mi vida.
+          </p>
+
+          <p>
+            Siempre voy a desearte lo mejor, mi cosita hermosa. Espero que sigamos
+            creciendo, aprendiendo y apoyándonos mutuamente, y que poco a poco
+            podamos cumplir todos esos sueños que tenemos pendientes.
+          </p>
+
+          <p class="letter__final">
+            TE AMOOOOOOOO MUCHOOOOOO, MI PRINCESA. 💗
+          </p>
+
+          <span class="letter__sign">Con muchísimo amor, Nico ♡</span>
+        </div>
+        <div class="ending reveal"><span class="ending__heart">♡</span>
+          <h2>Nuestra historia<br><em>aún no termina.</em></h2>
+          <small>Nicolás & Morchis · 30.08.2025</small>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button class="music-button" id="musicButton" type="button" aria-label="Activar música" aria-pressed="false">♫
+    <span>Música</span></button>
+  <audio id="backgroundMusic" loop preload="none"></audio>
+
+  <script>
+    (() => {
+
+      const player = document.querySelector('.song-card__player');
+      const iframe = player?.querySelector('iframe');
+
+      if (!player || !iframe) return;
+
+      function ajustarSpotify() {
+
+        const ancho = player.clientWidth;
+
+        if (!ancho) return;
+
+        iframe.setAttribute('width', ancho);
+        iframe.setAttribute('height', '152');
+
+        iframe.style.setProperty('width', `${ancho}px`, 'important');
+        iframe.style.setProperty('height', '152px', 'important');
+
+        iframe.style.setProperty('transform', 'none', 'important');
+
+      }
+
+      const observer = new ResizeObserver(ajustarSpotify);
+
+      observer.observe(player);
+
+      ajustarSpotify();
+
+    })();
+  </script>
+
+</body>
+
+</html>
